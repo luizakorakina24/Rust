@@ -1,0 +1,2634 @@
+удалите что на фото  никаких крабов итд<!DOCTYPE html>
+<html lang="ru" class="yellow-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Rust: Безопасность, Скорость, Производительность | Полное руководство 2024</title>
+    <meta name="description" content="Rust - язык системного программирования, объединяющий безопасность памяти, высокую производительность и элегантный синтаксис. Изучите Rust сегодня!">
+    <meta name="keywords" content="Rust, программирование, системное программирование, безопасность памяти, Cargo, Crates.io">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="                 Rust: Язык будущего системного программирования">
+    <meta property="og:description" content="Освойте Rust - самый любимый язык программирования по версии Stack Overflow">
+    <meta property="og:image" content="https://www.rust-lang.org/static/images/rust-social.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦀</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    
+    <style>
+        /* ===== CSS RESET & BASE ===== */
+        :root {
+            /* Цветовая система - ЖЕЛТАЯ ПАЛИТРА */
+            --rust-primary: #FFD700;      /* золотой */
+            --rust-secondary: #FFA500;    /* оранжевый */
+            --rust-tertiary: #FFC72C;     /* ярко-желтый */
+            --rust-accent: #FFBF00;       /* янтарный */
+            --rust-gold: #FFDE59;         /* светлый золотой */
+            --rust-dark: #FF8C00;         /* темно-оранжевый */
+            
+            /* Фон - желтые оттенки */
+            --bg-primary: #1A1500;        /* темно-желтый фон */
+            --bg-secondary: #2A2300;      /* желто-коричневый */
+            --bg-tertiary: #3A3200;       /* насыщенный желтый */
+            --bg-card: rgba(42, 35, 0, 0.95);
+            
+            /* Текст */
+            --text-primary: #FFF8E1;      /* светлый кремовый */
+            --text-secondary: #FFE082;    /* светлый желтый */
+            --text-muted: #FFB74D;        /* теплый желтый */
+            
+            /* Градиенты */
+            --gradient-rust: linear-gradient(135deg, var(--rust-primary) 0%, var(--rust-secondary) 100%);
+            --gradient-gold: linear-gradient(135deg, var(--rust-gold) 0%, var(--rust-accent) 100%);
+            --gradient-dark: linear-gradient(180deg, #151100 0%, #1A1500 50%, #2A2300 100%);
+            
+            /* Тени и свечения */
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 25px 50px -12px rgba(255, 215, 0, 0.4);
+            --glow-rust: 0 0 30px rgba(255, 215, 0, 0.4);
+            --glow-gold: 0 0 30px rgba(255, 222, 89, 0.3);
+            
+            /* Радиусы */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 32px;
+            --radius-full: 9999px;
+            
+            /* Анимации */
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.5s ease;
+            
+            /* Размеры */
+            --section-spacing: 120px;
+            --container-width: 1280px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-rust);
+            border-radius: var(--radius-sm);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--rust-primary);
+        }
+        
+        ::selection {
+            background: rgba(255, 215, 0, 0.4);
+            color: var(--text-primary);
+        }
+        
+        /* ===== ТИПОГРАФИЯ ===== */
+        h1, h2, h3, h4, h5 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+        
+        h1 {
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            background: var(--gradient-rust);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+        }
+        
+        h2 {
+            font-size: clamp(2.5rem, 7vw, 3.5rem);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        /* УБРАН ЖЕЛТЫЙ ПОДЧЕРКИВАНИЕ У ЗАГОЛОВКОВ РАЗДЕЛОВ */
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-rust);
+            border-radius: 2px;
+            display: none; /* Скрываем желтые линии */
+        }
+        
+        h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.125rem;
+        }
+        
+        .lead {
+            font-size: 1.375rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            opacity: 0.9;
+        }
+        
+        .text-gradient {
+            background: var(--gradient-rust);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* ===== КОНТЕЙНЕРЫ И СЕТКИ ===== */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section {
+            padding: var(--section-spacing) 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title span {
+            background: var(--gradient-rust);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        }
+        
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        
+        /* ===== ХЕДЕР ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 21, 0, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 1rem 0;
+            transition: var(--transition-base);
+        }
+        
+        .header.scrolled {
+            padding: 0.75rem 0;
+            background: rgba(26, 21, 0, 0.95);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-rust);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #1A1500;
+            transition: var(--transition-base);
+        }
+        
+        .logo:hover .logo-icon {
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: var(--glow-rust);
+        }
+        
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--gradient-rust);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition-base);
+            position: relative;
+            padding: 0.5rem 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-rust);
+            transition: var(--transition-base);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .nav-link.active {
+            color: var(--text-primary);
+        }
+        
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* ===== ГЕРОЙ СЕКЦИЯ ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+            background: var(--gradient-dark);
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--rust-primary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+        
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .hero-badge {
+            background: rgba(255, 215, 0, 0.15);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            color: var(--rust-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            backdrop-filter: blur(10px);
+            transition: var(--transition-base);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .hero-badge:nth-child(2) {
+            animation-delay: 2s;
+            background: rgba(255, 222, 89, 0.15);
+            border-color: rgba(255, 222, 89, 0.4);
+            color: var(--rust-gold);
+        }
+        
+        .hero-badge:nth-child(3) {
+            animation-delay: 4s;
+            background: rgba(255, 191, 0, 0.15);
+            border-color: rgba(255, 191, 0, 0.4);
+            color: var(--rust-accent);
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-stat {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: var(--transition-base);
+        }
+        
+        .hero-stat:hover {
+            border-color: var(--rust-primary);
+            transform: translateY(-5px);
+            box-shadow: var(--glow-rust);
+        }
+        
+        /* УМЕНЬШЕН РАЗМЕР ШРИФТА У ЦИФР */
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem; /* Было 3rem */
+            font-weight: 800;
+            background: var(--gradient-rust);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        /* ===== КНОПКИ ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.125rem 2.5rem;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* ИЗМЕНЕНА АНИМАЦИЯ */
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.125rem;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-rust);
+            color: #1A1500;
+            box-shadow: var(--glow-rust);
+            transform: perspective(500px) rotateX(0deg);
+        }
+        
+        .btn-primary:hover {
+            transform: perspective(500px) rotateX(15deg) translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--rust-primary);
+            transform: perspective(500px) rotateX(0deg);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 215, 0, 0.15);
+            transform: perspective(500px) rotateX(10deg) translateY(-3px);
+            border-color: var(--rust-tertiary);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        /* ===== КАРТОЧКИ ===== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            transition: var(--transition-base);
+            height: 100%;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-rust);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--rust-primary);
+        }
+        
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 215, 0, 0.15);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.75rem;
+            color: var(--rust-primary);
+            transition: var(--transition-base);
+        }
+        
+        .card:hover .card-icon {
+            background: var(--gradient-rust);
+            color: #1A1500;
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        /* ===== ИСТОРИЯ ===== */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 4rem auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: var(--gradient-rust);
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+            padding: 0 3rem;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 4rem;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 4rem;
+        }
+        
+        .timeline-date {
+            background: var(--gradient-rust);
+            color: #1A1500;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 1.125rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            box-shadow: var(--glow-rust);
+        }
+        
+        /* ===== СИНТАКСИС И СОПОСТАВЛЕНИЕ С ОБРАЗЦОМ ===== */
+        .syntax-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+        
+        .syntax-example {
+            background: #2A2300;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            overflow: hidden;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        .syntax-example h4 {
+            color: var(--rust-primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .code-block {
+            background: #1E1E1E;
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+        }
+        
+        .code-block pre {
+            margin: 0;
+        }
+        
+        .code-keyword { color: #FF79C6; font-weight: 600; }
+        .code-string { color: #F1FA8C; }
+        .code-comment { color: #6272A4; font-style: italic; }
+        .code-function { color: #50FA7B; font-weight: 600; }
+        .code-type { color: #8BE9FD; }
+        .code-macro { color: #FFB86C; }
+        .code-number { color: #BD93F9; }
+        .code-pattern { color: #FF5555; }
+        .code-match { color: #FFB86C; }
+        
+        /* ===== ЭКОСИСТЕМА ===== */
+        .ecosystem-section {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: 4rem;
+            margin-top: 3rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .ecosystem-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .ecosystem-tab {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            color: var(--text-secondary);
+            padding: 1rem 2rem;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: var(--transition-base);
+            font-weight: 600;
+            font-size: 1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            min-width: 180px;
+        }
+        
+        .ecosystem-tab:hover {
+            border-color: var(--rust-primary);
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--text-primary);
+        }
+        
+        .ecosystem-tab.active {
+            background: var(--gradient-rust);
+            color: #1A1500;
+            border-color: transparent;
+            box-shadow: var(--glow-rust);
+        }
+        
+        .ecosystem-content {
+            display: none;
+        }
+        
+        .ecosystem-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .tool-card {
+            background: rgba(42, 35, 0, 0.8);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: var(--transition-base);
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        .tool-card:hover {
+            border-color: var(--rust-primary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 215, 0, 0.15);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--rust-primary);
+        }
+        
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            align-items: center;
+            justify-items: center;
+            margin-top: 3rem;
+        }
+        
+        .company-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-base);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            min-height: 100px;
+            width: 100%;
+        }
+        
+        .company-item:hover {
+            border-color: var(--rust-primary);
+            transform: translateY(-5px);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .company-logo {
+            max-width: 100%;
+            max-height: 40px;
+            filter: brightness(0.8);
+            transition: var(--transition-base);
+        }
+        
+        .company-item:hover .company-logo {
+            filter: brightness(1);
+            transform: scale(1.1);
+        }
+        
+        /* ===== РЕСУРСЫ ===== */
+        .resource-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition-base);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--rust-primary);
+        }
+        
+        .resource-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 215, 0, 0.15);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--rust-primary);
+            transition: var(--transition-base);
+        }
+        
+        .resource-card:hover .resource-icon {
+            background: var(--gradient-rust);
+            color: #1A1500;
+            transform: scale(1.1);
+        }
+        
+        /* ===== ФУТЕР ===== */
+        .footer {
+            background: var(--bg-secondary);
+            padding: 5rem 0 2rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.3);
+            margin-top: 4rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            font-size: 1.25rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-base);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--rust-primary);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition-base);
+            font-size: 1.25rem;
+        }
+        
+        .social-link:hover {
+            background: var(--gradient-rust);
+            transform: translateY(-3px);
+            box-shadow: var(--glow-rust);
+            color: #1A1500;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-rust);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1A1500;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: var(--transition-base);
+            z-index: 999;
+            box-shadow: var(--glow-rust);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.7);
+        }
+        
+        /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 215, 0, 0.15);
+        }
+        
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: var(--bg-primary);
+            z-index: 1001;
+            padding: 2rem;
+            transition: var(--transition-slow);
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
+            overflow-y: auto;
+        }
+        
+        .mobile-menu.active {
+            right: 0;
+        }
+        
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .mobile-menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .mobile-menu-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1.125rem;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-lg);
+            transition: var(--transition-base);
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 500;
+        }
+        
+        .mobile-menu-link:hover,
+        .mobile-menu-link.active {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--rust-primary);
+        }
+        
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-slow);
+            backdrop-filter: blur(5px);
+        }
+        
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* УДАЛЕН СТИЛЬ ДЛЯ ЛОАДЕРА */
+        
+        /* ===== УТИЛИТЫ ===== */
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-4 { margin-top: 4rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .mb-4 { margin-bottom: 4rem; }
+        
+        /* ===== АНИМАЦИИ ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        .delay-5 { animation-delay: 1s; }
+        
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+            
+            .nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding: 0 0 0 4rem !important;
+            }
+            
+            .syntax-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .ecosystem-section {
+                padding: 2rem;
+            }
+            
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-badge {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .ecosystem-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .ecosystem-tab {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .company-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .card {
+                padding: 2rem;
+            }
+            
+            .hero-stat {
+                padding: 1.5rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem; /* Адаптивный размер для мобильных */
+            }
+            
+            .company-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- УДАЛЕНО ОКНО ИНИЦИАЛИЗАЦИИ -->
+
+    <!-- МОБИЛЬНОЕ МЕНЮ -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay"></div>
+    <div id="mobileMenu" class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <!-- ИКОНКА УДАЛЕНА -->
+                <span class="logo-text">RUST</span>
+            </div>
+            <button id="closeMobileMenu" class="mobile-menu-btn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-links">
+            <a href="#home" class="mobile-menu-link active">
+                <i class="fas fa-home"></i> Главная
+            </a>
+            <a href="#essence" class="mobile-menu-link">
+                <i class="fas fa-star"></i> Суть языка
+            </a>
+            <a href="#history" class="mobile-menu-link">
+                <i class="fas fa-history"></i> История
+            </a>
+            <a href="#features" class="mobile-menu-link">
+                <i class="fas fa-bolt"></i> Особенности
+            </a>
+            <a href="#syntax" class="mobile-menu-link">
+                <i class="fas fa-code"></i> Синтаксис
+            </a>
+            <a href="#ecosystem" class="mobile-menu-link">
+                <i class="fas fa-network-wired"></i> Экосистема
+            </a>
+            <a href="#resources" class="mobile-menu-link">
+                <i class="fas fa-book"></i> Ресурсы
+            </a>
+            <a href="#community" class="mobile-menu-link">
+                <i class="fas fa-users"></i> Сообщество
+            </a>
+        </div>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <a href="#home" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- ХЕДЕР -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="#home" class="logo">
+                <!-- ИКОНКА УДАЛЕНА -->
+                <span class="logo-text">RUST</span>
+            </a>
+
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Главная</a>
+                <a href="#essence" class="nav-link">Суть языка</a>
+                <a href="#history" class="nav-link">История</a>
+                <a href="#features" class="nav-link">Особенности</a>
+                <a href="#syntax" class="nav-link">Синтаксис</a>
+                <a href="#ecosystem" class="nav-link">Экосистема</a>
+                <a href="#resources" class="nav-link">Ресурсы</a>
+                <a href="#community" class="nav-link">Сообщество</a>
+            </nav>
+
+            <button id="mobileMenuBtn" class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ГЕРОЙ СЕКЦИЯ -->
+    <section id="home" class="hero section">
+        <div id="vanta-bg" class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="animate-fade-in-up">RUST</h1>
+                <p class="hero-subtitle animate-fade-in-up delay-1">
+                  
+                </p>
+                <p class="lead animate-fade-in-up delay-2">
+                    Язык системного программирования, который переопределяет правила игры. 
+                    Безопасность памяти без сборщика мусора, конкурентность без гонок данных, 
+                    производительность уровня C++ с современным синтаксисом.
+                </p>
+                
+                <div class="hero-badges">
+                    <div class="hero-badge animate-fade-in-up delay-3">
+                      
+                        7 лет подряд самый любимый язык
+                    </div>
+                    <div class="hero-badge animate-fade-in-up delay-4">
+                       
+                        100% безопасность памяти
+                    </div>
+                    <div class="hero-badge animate-fade-in-up delay-5">
+                       
+                        Производительность C++
+                    </div>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat animate-fade-in-up delay-3">
+                        <div class="stat-number">99.8%</div>
+                        <div>Безопасность памяти</div>
+                    </div>
+                    <div class="hero-stat animate-fade-in-up delay-4">
+                        <div class="stat-number">200k+</div>
+                        <div>Разработчиков</div>
+                    </div>
+                    <div class="hero-stat animate-fade-in-up delay-5">
+                        <div class="stat-number">150k+</div>
+                        <div>Библиотек</div>
+                    </div>
+                    <div class="hero-stat animate-fade-in-up delay-3">
+                        <div class="stat-number">87.8%</div>
+                        <div>Довольных разработчиков</div>
+                    </div>
+                </div>
+                
+                <div class="hero-cta">
+                    <a href="#essence" class="btn btn-primary animate-fade-in-up delay-4">
+                        <i class="fas fa-play-circle"></i>
+                        Начать изучение
+                    </a>
+                    <a href="https://play.rust-lang.org" target="_blank" class="btn btn-secondary animate-fade-in-up delay-5">
+                        <i class="fas fa-code"></i>
+                        Попробовать онлайн
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СУТЬ ЯЗЫКА -->
+    <section id="essence" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Суть <span>Rust</span></h2>
+                <p class="lead">Что делает Rust уникальным среди языков программирования</p>
+            </div>
+            
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Безопасность памяти</h3>
+                    <p>Система владения и заимствования гарантирует безопасность памяти на этапе компиляции.</p>
+                    <p class="mt-2"><strong>Решаемые проблемы:</strong></p>
+                    <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Висячие указатели</li>
+                        <li>Гонки данных</li>
+                        <li>Переполнение буфера</li>
+                        <li>Использование после освобождения</li>
+                    </ul>
+                    
+                    <div class="code-block mt-2">
+                        <pre><code><span class="code-comment">// Rust предотвращает эту ошибку</span>
+<span class="code-keyword">fn</span> <span class="code-function">main</span>() {
+    <span class="code-keyword">let</span> s1 = <span class="code-type">String</span>::from(<span class="code-string">"hello"</span>);
+    <span class="code-keyword">let</span> s2 = s1; <span class="code-comment">// s1 перемещается в s2</span>
+    
+    <span class="code-comment">// ОШИБКА КОМПИЛЯЦИИ:</span>
+    <span class="code-comment">// println!("{}", s1);</span>
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Высокая производительность</h3>
+                    <p>Нулевая стоимость абстракций и прямой контроль над памятью дают производительность уровня C++.</p>
+                    
+                    <div class="mt-2" style="background: rgba(255, 255, 255, 0.05); padding: 1.5rem; border-radius: var(--radius-lg);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Rust</span>
+                            <span style="color: var(--rust-primary); font-weight: 600;">100%</span>
+                        </div>
+                        <div style="height: 8px; background: var(--bg-secondary); border-radius: var(--radius-full); overflow: hidden;">
+                            <div style="height: 100%; width: 100%; background: var(--gradient-rust);"></div>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; margin: 1rem 0 0.5rem;">
+                            <span>C++</span>
+                            <span style="color: var(--text-secondary);">98%</span>
+                        </div>
+                        <div style="height: 8px; background: var(--bg-secondary); border-radius: var(--radius-full); overflow: hidden;">
+                            <div style="height: 100%; width: 98%; background: var(--gradient-rust);"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-2" style="padding: 1.5rem; background: rgba(255, 215, 0, 0.08); border-radius: var(--radius-lg); ;">
+                        <p style="font-style: italic; color: var(--text-primary);">
+                            "Rust сочетает производительность C++ с безопасностью высокоуровневых языков"
+                        </p>
+                        <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--rust-primary);">
+                            — Steve Klabnik, Rust Core Team
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>Конкурентность без гонок</h3>
+                    <p>Система типов предотвращает гонки данных на этапе компиляции.</p>
+                    
+                    <p class="mt-2"><strong>Ключевые концепции:</strong></p>
+                    <ul style="color: var(--text-secondary); padding-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Send и Sync маркерные трейты</li>
+                        <li>Владение исключает гонки данных</li>
+                        <li>Асинхронное программирование с async/await</li>
+                        <li>Каналы (channels) для коммуникации</li>
+                    </ul>
+                    
+                    <div class="code-block mt-2">
+                        <pre><code><span class="code-comment">// Безопасная многопоточность</span>
+<span class="code-keyword">use</span> std::thread;
+
+<span class="code-keyword">fn</span> <span class="code-function">main</span>() {
+    <span class="code-keyword">let</span> handle = thread::spawn(|| {
+        <span class="code-string">"Привет из потока!"</span>
+    });
+    
+    <span class="code-keyword">println!</span>(<span class="code-string">"{}"</span>, handle.join().unwrap());
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ИСТОРИЯ СОЗДАНИЯ -->
+    <section id="history" class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-title">
+                <h2>История <span>Rust</span></h2>
+                <p class="lead">Путь от экспериментального проекта до языка мирового уровня</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2006</div>
+                    <div class="card">
+                        <h3>Начало проекта</h3>
+                        <p>Грейдон Хоар начинает работу над Rust как личным проектом в Mozilla Research. Цель - создать безопасный системный язык.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2010</div>
+                    <div class="card">
+                        <h3>Публичный релиз</h3>
+                        <p>Rust впервые анонсирован публично. Компилятор написан на OCaml, язык имеет сборщик мусора.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2012</div>
+                    <div class="card">
+                        <h3>Переписывание на Rust</h3>
+                        <p>Компилятор Rust переписан на самом Rust. Это важная веха в развитии языка.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2015</div>
+                    <div class="card">
+                        <h3>Rust 1.0</h3>
+                        <p>Выпущена первая стабильная версия. Обещание обратной совместимости и стабильности.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2016-2021</div>
+                    <div class="card">
+                        <h3>Быстрый рост</h3>
+                        <p>Rust становится самым любимым языком на Stack Overflow, создаётся Rust Foundation.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">2024</div>
+                    <div class="card">
+                        <h3>Современный Rust</h3>
+                        <p>Более 200,000 разработчиков, 150,000 библиотек, используется в крупных компаниях по всему миру.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОСОБЕННОСТИ -->
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ключевые <span>особенности</span></h2>
+                <p class="lead">Что отличает Rust от других языков программирования</p>
+            </div>
+            
+            <div class="grid grid-4">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Система владения</h3>
+                    <p>Гарантии безопасности памяти без сборщика мусора через систему владения, заимствования и времён жизни.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Нулевая стоимость абстракций</h3>
+                    <p>Высокоуровневые конструкции не добавляют накладных расходов во время выполнения.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h3>Многопоточность без гонок</h3>
+                    <p>Система типов предотвращает гонки данных на этапе компиляции.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Отличные инструменты</h3>
+                    <p>Cargo, Rustfmt, Clippy и rust-analyzer обеспечивают лучший в своём классе DX.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СИНТАКСИС И СОПОСТАВЛЕНИЕ С ОБРАЗЦОМ -->
+    <section id="syntax" class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Синтаксис <span>Rust</span></h2>
+                <p class="lead">Современный и выразительный синтаксис с акцентом на безопасность</p>
+            </div>
+            
+            <div class="syntax-grid">
+                <div class="syntax-example">
+                    <h4>Сопоставление с образцом</h4>
+                    <p>Мощная система сопоставления с образцом для декомпозиции структур данных:</p>
+                    <div class="code-block">
+                        <pre><code><span class="code-comment">// Сопоставление с вариантами enum</span>
+<span class="code-keyword">enum</span> <span class="code-type">Message</span> {
+    Quit,
+    Move { x: <span class="code-type">i32</span>, y: <span class="code-type">i32</span> },
+    Write(<span class="code-type">String</span>),
+    ChangeColor(<span class="code-type">i32</span>, <span class="code-type">i32</span>, <span class="code-type">i32</span>),
+}
+
+<span class="code-keyword">fn</span> <span class="code-function">process_message</span>(msg: <span class="code-type">Message</span>) {
+    <span class="code-keyword">match</span> msg {
+        <span class="code-type">Message</span>::Quit => {
+            <span class="code-keyword">println!</span>(<span class="code-string">"Программа завершена"</span>);
+        }
+        <span class="code-type">Message</span>::Move { x, y } => {
+            <span class="code-keyword">println!</span>(<span class="code-string">"Перемещение в ({}, {})"</span>, x, y);
+        }
+        <span class="code-type">Message</span>::Write(text) => {
+            <span class="code-keyword">println!</span>(<span class="code-string">"Текст: {}"</span>, text);
+        }
+        <span class="code-type">Message</span>::ChangeColor(r, g, b) => {
+            <span class="code-keyword">println!</span>(<span class="code-string">"Цвет: RGB({}, {}, {})"</span>, r, g, b);
+        }
+    }
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block mt-2">
+                        <pre><code><span class="code-comment">// Деструктуризация кортежей</span>
+<span class="code-keyword">fn</span> <span class="code-function">main</span>() {
+    <span class="code-keyword">let</span> tuple = (1, <span class="code-string">"hello"</span>, 3.14);
+    
+    <span class="code-keyword">match</span> tuple {
+        (1, text, value) => {
+            <span class="code-keyword">println!</span>(<span class="code-string">"Найдено: {} - {}"</span>, text, value);
+        }
+        _ => {
+            <span class="code-keyword">println!</span>(<span class="code-string">"Не совпадает"</span>);
+        }
+    }
+    
+    <span class="code-comment">// if let для упрощённого сопоставления</span>
+    <span class="code-keyword">let</span> some_value = <span class="code-type">Some</span>(5);
+    <span class="code-keyword">if</span> <span class="code-keyword">let</span> <span class="code-type">Some</span>(x) = some_value {
+        <span class="code-keyword">println!</span>(<span class="code-string">"Значение: {}"</span>, x);
+    }
+}</code></pre>
+                    </div>
+                </div>
+                
+                <div class="syntax-example">
+                    <h4>Примеры кода на Rust</h4>
+                    <p>Классические примеры и современные конструкции:</p>
+                    <div class="code-block">
+                        <pre><code><span class="code-comment">// Программа "Привет, мир!" на Rust</span>
+<span class="code-keyword">fn</span> <span class="code-function">main</span>() {
+    <span class="code-keyword">println!</span>(<span class="code-string">"Привет, мир!"</span>);
+}
+
+<span class="code-comment">// Веб-сервер на Actix</span>
+<span class="code-keyword">use</span> actix_web::{web, App, HttpServer, Responder};
+
+<span class="code-keyword">async fn</span> <span class="code-function">hello</span>() -> <span class="code-keyword">impl</span> Responder {
+    <span class="code-string">"Hello, Rust!"</span>
+}
+
+<span class="code-macro">#[</span><span class="code-function">actix_web::main</span><span class="code-macro">]</span>
+<span class="code-keyword">async fn</span> <span class="code-function">main</span>() -> std::io::Result<span class="code-macro"><</span>()<span class="code-macro">></span> {
+    HttpServer::new(|| {
+        App::new()
+            .route(<span class="code-string">"/"</span>, web::get().to(hello))
+    })
+    .bind(<span class="code-string">"127.0.0.1:8080"</span>)<span class="code-keyword">?</span>
+    .run()
+    .await
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block mt-2">
+                        <pre><code><span class="code-comment">// Структуры и методы</span>
+<span class="code-keyword">struct</span> <span class="code-type">User</span> {
+    name: <span class="code-type">String</span>,
+    email: <span class="code-type">String</span>,
+    active: <span class="code-type">bool</span>,
+}
+
+<span class="code-keyword">impl</span> <span class="code-type">User</span> {
+    <span class="code-keyword">fn</span> <span class="code-function">new</span>(name: &<span class="code-keyword">str</span>, email: &<span class="code-keyword">str</span>) -> <span class="code-keyword">Self</span> {
+        <span class="code-type">User</span> {
+            name: name.to_string(),
+            email: email.to_string(),
+            active: <span class="code-keyword">true</span>,
+        }
+    }
+    
+    <span class="code-keyword">fn</span> <span class="code-function">deactivate</span>(&<span class="code-keyword">mut</span> <span class="code-keyword">self</span>) {
+        <span class="code-keyword">self</span>.active = <span class="code-keyword">false</span>;
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЭКОСИСТЕМА RUST -->
+    <section id="ecosystem" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Экосистема <span>Rust</span></h2>
+                <p class="lead">Богатая коллекция инструментов и библиотек для всех задач</p>
+            </div>
+            
+            <div class="ecosystem-section">
+                <div class="ecosystem-tabs">
+                    <button class="ecosystem-tab active" data-tab="tools">Инструменты</button>
+                    <button class="ecosystem-tab" data-tab="libraries">Библиотеки</button>
+                    <button class="ecosystem-tab" data-tab="frameworks">Фреймворки</button>
+                    <button class="ecosystem-tab" data-tab="companies">Компании</button>
+                </div>
+                
+                <!-- Инструменты -->
+                <div id="tools" class="ecosystem-content active">
+                    <div class="tool-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-ship"></i>
+                            </div>
+                            <h3>Cargo</h3>
+                            <p>Система сборки и менеджер пакетов. Управление зависимостями, сборка, тестирование, публикация.</p>
+                            <p class="mt-2"><strong>Команды:</strong></p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.9rem;">
+                                cargo new project_name<br>
+                                cargo build<br>
+                                cargo run<br>
+                                cargo test
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3>Rustfmt</h3>
+                            <p>Автоматическое форматирование кода. Единый стиль для всего проекта.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.9rem;">
+                                <span class="code-comment">// До форматирования:</span>
+                                fn main(){println!("Hello");}<br><br>
+                                <span class="code-comment">// После rustfmt:</span>
+                                fn main() {<br>&nbsp;&nbsp;&nbsp;&nbsp;println!("Hello");<br>}
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <h3>Clippy</h3>
+                            <p>Линтер для поиска ошибок и улучшения кода. Обнаружение антипаттернов.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.9rem;">
+                                <span class="code-comment">// Clppy подсказывает:</span>
+                                let x = 5;<br>
+                                if x == 5 {<br>&nbsp;&nbsp;&nbsp;&nbsp;println!("x равно 5");<br>}<br><br>
+                                <span class="code-comment">// Совет: используйте if let</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Библиотеки -->
+                <div id="libraries" class="ecosystem-content">
+                    <div class="tool-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h3>Serde</h3>
+                            <p>Фреймворк для сериализации и десериализации. Поддерживает JSON, YAML, TOML, BSON, MessagePack и другие форматы. Высокая производительность за счет компиляции в время компиляции.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.85rem;">
+                                <span class="code-keyword">use</span> serde::{Deserialize, Serialize};<br><br>
+                                <span class="code-macro">#[</span>derive(Serialize, Deserialize, Debug)<span class="code-macro">]</span><br>
+                                <span class="code-keyword">struct</span> <span class="code-type">User</span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;id: <span class="code-type">u32</span>,<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;name: <span class="code-type">String</span>,<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;email: <span class="code-type">String</span>,<br>
+                                }<br><br>
+                                <span class="code-comment">// Сериализация в JSON</span><br>
+                                <span class="code-keyword">let</span> user = User {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;id: 1,<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;name: "Иван".to_string(),<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;email: "ivan@example.com".to_string(),<br>
+                                };<br><br>
+                                <span class="code-keyword">let</span> json = serde_json::to_string(&user).unwrap();<br>
+                                <span class="code-keyword">println!</span>("{}", json); <span class="code-comment">// {"id":1,"name":"Иван","email":"ivan@example.com"}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <h3>Tokio</h3>
+                            <p>Асинхронная среда выполнения. Высокопроизводительные сетевые приложения, таймеры, ввод/вывод. Поддерживает работу с сетевыми сокетами, файлами и другими асинхронными операциями.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.85rem;">
+                                <span class="code-keyword">use</span> tokio::{net::TcpListener, io::{AsyncReadExt, AsyncWriteExt}};<br><br>
+                                <span class="code-macro">#[</span>tokio::main<span class="code-macro">]</span><br>
+                                <span class="code-keyword">async fn</span> <span class="code-function">main</span>() -> Result<span class="code-macro"><</span>()<span class="code-macro">></span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">let</span> listener = TcpListener::bind("127.0.0.1:8080").await?;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">loop</span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">let</span> (mut socket, _) = listener.accept().await?;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tokio::spawn(<span class="code-keyword">async</span> move {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">let</span> mut buf = [0; 1024];<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;socket.read(&mut buf).await;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;socket.write_all(b"HTTP/1.1 200 OK\r\n\r\nHello").await;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3>Reqwest</h3>
+                            <p>HTTP клиент. Простые и асинхронные HTTP-запросы. Поддержка cookies, редиректов, прокси, сжатия данных. Идеален для работы с веб-API.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.85rem;">
+                                <span class="code-keyword">use</span> reqwest;<br><br>
+                                <span class="code-macro">#[</span>tokio::main<span class="code-macro">]</span><br>
+                                <span class="code-keyword">async fn</span> <span class="code-function">main</span>() -> Result<span class="code-macro"><</span>()<span class="code-macro">></span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// Простой GET запрос</span><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">let</span> body = reqwest::get("https://httpbin.org/ip")<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.await?<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.text()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.await?;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">println!</span>("IP: {}", body);<br><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// POST запрос с JSON</span><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">let</span> client = reqwest::Client::new();<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">let</span> res = client.post("https://httpbin.org/post")<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.json(&serde_json::json!({"name": "Rust"}))<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.send()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.await?<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.json::<span class="code-macro"><</span>serde_json::Value<span class="code-macro">></span>()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.await?;<br>
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-stream"></i>
+                            </div>
+                            <h3>Rayon</h3>
+                            <p>Библиотека для параллельных вычислений. Позволяет легко распараллеливать итераторы и другие операции с минимальными изменениями кода.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.85rem;">
+                                <span class="code-keyword">use</span> rayon::prelude::*;<br><br>
+                                <span class="code-comment">// Последовательная обработка</span><br>
+                                <span class="code-keyword">let</span> numbers: Vec<span class="code-macro"><</span><span class="code-type">u32</span><span class="code-macro">></span> = (0..1000).collect();<br>
+                                <span class="code-keyword">let</span> sum_sequential: <span class="code-type">u32</span> = numbers.iter().sum();<br><br>
+                                <span class="code-comment">// Параллельная обработка (одна строка изменений!)</span><br>
+                                <span class="code-keyword">let</span> sum_parallel: <span class="code-type">u32</span> = numbers.par_iter().sum();<br><br>
+                                <span class="code-comment">// Сложные параллельные операции</span><br>
+                                <span class="code-keyword">let</span> results: Vec<span class="code-macro"><</span>_<span class="code-macro">></span> = numbers<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;.par_iter()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;.map(|&x| x * x)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;.filter(|&x| x % 2 == 0)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;.collect();
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3>Diesel</h3>
+                            <p>Безопасный ORM и построитель запросов. Гарантирует корректность запросов на этапе компиляции благодаря системе типов Rust.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.85rem;">
+                                <span class="code-comment">// Определение схемы</span><br>
+                                <span class="code-keyword">table!</span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;users (id) {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;id -> Integer,<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name -> Text,<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email -> Text,<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                                }<br><br>
+                                <span class="code-comment">// Выполнение запроса</span><br>
+                                <span class="code-keyword">let</span> results = users<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;.filter(name.eq("John"))<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;.limit(5)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;.load::<span class="code-macro"><</span>User<span class="code-macro">></span>(&connection)?;<br><br>
+                                <span class="code-comment">// Ошибки обнаруживаются на этапе компиляции:</span><br>
+                                <span class="code-comment">// users.filter(non_existent_column.eq("value")); // ОШИБКА КОМПИЛЯЦИИ</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3>Actix-web</h3>
+                            <p>Высокопроизводительный веб-фреймворк с поддержкой акторной модели. Один из самых быстрых фреймворков на рынке.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.85rem;">
+                                <span class="code-keyword">use</span> actix_web::{web, App, HttpResponse, HttpServer};<br><br>
+                                <span class="code-keyword">async fn</span> <span class="code-function">hello</span>() -> HttpResponse {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;HttpResponse::Ok().body("Hello!")<br>
+                                }<br><br>
+                                <span class="code-macro">#[</span>actix_web::main<span class="code-macro">]</span><br>
+                                <span class="code-keyword">async fn</span> <span class="code-function">main</span>() -> std::io::Result<span class="code-macro"><</span>()<span class="code-macro">></span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;HttpServer::new(|| {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;App::new().route("/", web::get().to(hello))<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;})<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;.bind("127.0.0.1:8080")?<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;.run()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;.await<br>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Фреймворки -->
+                <div id="frameworks" class="ecosystem-content">
+                    <div class="tool-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h3>Rocket</h3>
+                            <p>Удобный веб-фреймворк с макросами. Акцент на простоту использования и безопасность типов. Поддерживает автоматическую сериализацию, валидацию и маршрутизацию.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.85rem;">
+                                <span class="code-keyword">#[</span>macro_use<span class="code-macro">]</span> <span class="code-keyword">extern</span> crate rocket;<br><br>
+                                <span class="code-macro">#[</span>get("/hello/&lt;name&gt;/&lt;age&gt;")<span class="code-macro">]</span><br>
+                                <span class="code-keyword">fn</span> <span class="code-function">hello</span>(name: &<span class="code-keyword">str</span>, age: <span class="code-type">u8</span>) -> <span class="code-type">String</span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;format!("Hello, {} year old named {}!", age, name)<br>
+                                }<br><br>
+                                <span class="code-macro">#[</span>launch<span class="code-macro">]</span><br>
+                                <span class="code-keyword">fn</span> <span class="code-function">rocket</span>() -> <span class="code-type">_</span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;rocket::build().mount("/", routes![hello])<br>
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fab fa-react"></i>
+                            </div>
+                            <h3>Yew</h3>
+                            <p>Современный фреймворк для создания клиентских веб-приложений на WebAssembly. Вдохновлен React и Elm. Позволяет создавать интерактивные UI с компонентами и состоянием.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.85rem;">
+                                <span class="code-keyword">use</span> yew::{html, Component, Context, Html};<br><br>
+                                <span class="code-keyword">struct</span> <span class="code-type">Model</span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;counter: <span class="code-type">i64</span>,<br>
+                                }<br><br>
+                                <span class="code-keyword">impl</span> Component <span class="code-keyword">for</span> <span class="code-type">Model</span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">type</span> Message = ();<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">type</span> Properties = ();<br><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">fn</span> <span class="code-function">create</span>(_ctx: &Context<span class="code-macro"><</span><span class="code-keyword">Self</span><span class="code-macro">></span>) -> <span class="code-keyword">Self</span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">Self</span> { counter: 0 }<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;}<br><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">fn</span> <span class="code-function">view</span>(&<span class="code-keyword">self</span>, _ctx: &Context<span class="code-macro"><</span><span class="code-keyword">Self</span><span class="code-macro">></span>) -> Html {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;html! {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword"><</span>div<span class="code-keyword">></span><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword"><</span>p<span class="code-keyword">></span>{ self.counter }<span class="code-keyword"><</span>/p<span class="code-keyword">></span><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword"><</span>/div<span class="code-keyword">></span><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-desktop"></i>
+                            </div>
+                            <h3>Tauri</h3>
+                            <p>Фреймворк для создания кроссплатформенных десктопных приложений. Использует Rust для бэкенда и веб-технологии для фронтенда. Производительные и компактные приложения.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.85rem;">
+                                <span class="code-keyword">use</span> tauri::{Builder, generate_handler};<br><br>
+                                <span class="code-macro">#[</span>tauri::command<span class="code-macro">]</span><br>
+                                <span class="code-keyword">fn</span> <span class="code-function">greet</span>(name: &<span class="code-keyword">str</span>) -> <span class="code-type">String</span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;format!("Hello, {}!", name)<br>
+                                }<br><br>
+                                <span class="code-keyword">fn</span> <span class="code-function">main</span>() {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;Builder::default()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.invoke_handler(generate_handler![greet])<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.run(tauri::generate_context!())<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.expect("Ошибка запуска приложения Tauri");<br>
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <h3>Bevy</h3>
+                            <p>Модульный игровой движок на Rust с архитектурой ECS (Entity Component System). Простая в использовании, но мощная система для создания 2D и 3D игр.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.85rem;">
+                                <span class="code-keyword">use</span> bevy::prelude::*;<br><br>
+                                <span class="code-keyword">fn</span> <span class="code-function">main</span>() {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;App::new()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.add_plugins(DefaultPlugins)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.add_systems(Startup, setup)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.add_systems(Update, move_sprite)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.run();<br>
+                                }<br><br>
+                                <span class="code-keyword">fn</span> <span class="code-function">setup</span>(<span class="code-keyword">mut</span> commands: Commands, asset_server: Res<span class="code-macro"><</span>AssetServer<span class="code-macro">></span>) {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;commands.spawn(Camera2dBundle::default());<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;commands.spawn(SpriteBundle {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;texture: asset_server.load("sprite.png"),<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;..default()<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;});<br>
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <h3>Warp</h3>
+                            <p>Минималистичный веб-фреймворк, построенный на фильтрах. Использует комбинаторы для создания маршрутов и обработчиков. Идеален для микросервисов и API.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.85rem;">
+                                <span class="code-keyword">use</span> warp::Filter;<br><br>
+                                <span class="code-macro">#[</span>tokio::main<span class="code-macro">]</span><br>
+                                <span class="code-keyword">async fn</span> <span class="code-function">main</span>() {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// GET /hello/warp => 200 OK с телом "Hello, warp!"</span><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">let</span> hello = warp::path!("hello" / <span class="code-type">String</span>)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.map(|name| format!("Hello, {}!", name));<br><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;warp::serve(hello)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.run(([127, 0, 0, 1], 3030))<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.await;<br>
+                                }
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Druid</h3>
+                            <p>Фреймворк для создания нативных десктопных GUI-приложений. Основан на реактивном программировании и функциональных реактивных потоках.</p>
+                            <div class="code-block" style="padding: 1rem; margin-top: 1rem; font-size: 0.85rem;">
+                                <span class="code-keyword">use</span> druid::{AppLauncher, WindowDesc, Widget, PlatformError};<br>
+                                <span class="code-keyword">use</span> druid::widget::Label;<br><br>
+                                <span class="code-keyword">fn</span> <span class="code-function">main</span>() -> Result<span class="code-macro"><</span>(), PlatformError<span class="code-macro">></span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">let</span> main_window = WindowDesc::new(ui_builder)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.title("Hello Druid")<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.window_size((400.0, 300.0));<br><br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;AppLauncher::with_window(main_window)<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.launch(0u32)?;<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;Ok(())<br>
+                                }<br><br>
+                                <span class="code-keyword">fn</span> <span class="code-function">ui_builder</span>() -> <span class="code-keyword">impl</span> Widget<span class="code-macro"><</span><span class="code-type">u32</span><span class="code-macro">></span> {<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;Label::new("Hello, Druid!")<br>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Компании -->
+                <div id="companies" class="ecosystem-content">
+                    <h3 style="text-align: center; margin-bottom: 2rem;">Компании, использующие Rust</h3>
+                    <div class="company-grid">
+                        <div class="company-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" class="company-logo">
+                        </div>
+                        <div class="company-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" class="company-logo">
+                        </div>
+                        <div class="company-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" alt="AWS" class="company-logo">
+                        </div>
+                        <div class="company-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" class="company-logo">
+                        </div>
+                        <div class="company-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Dropbox_logo_%282016%29.svg" alt="Dropbox" class="company-logo">
+                        </div>
+                        <div class="company-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Discord_logo.svg" alt="Discord" class="company-logo">
+                        </div>
+                        <div class="company-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Cloudflare_logo.svg" alt="Cloudflare" class="company-logo">
+                        </div>
+                        <div class="company-item">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/7/79/Stripe_Logo%2C_revised_2016.svg" alt="Stripe" class="company-logo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- РЕСУРСЫ -->
+    <section id="resources" class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ресурсы для <span>изучения</span></h2>
+                <p class="lead">Всё необходимое для начала работы с Rust</p>
+            </div>
+            
+            <div class="grid grid-4">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>The Book</h3>
+                    <p>Официальное руководство по Rust. Лучший способ начать изучение языка.</p>
+                    <a href="https://doc.rust-lang.org/book/" target="_blank" class="btn btn-secondary mt-2" style="padding: 0.75rem 1.5rem; font-size: 0.95rem; width: 100%;">
+                        Читать
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Rust by Example</h3>
+                    <p>Изучение через практику. Интерактивные примеры кода с объяснениями.</p>
+                    <a href="https://doc.rust-lang.org/rust-by-example/" target="_blank" class="btn btn-secondary mt-2" style="padding: 0.75rem 1.5rem; font-size: 0.95rem; width: 100%;">
+                        Изучать
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Exercism</h3>
+                    <p>Практические задания с автоматической проверкой. От новичка до эксперта.</p>
+                    <a href="https://exercism.org/tracks/rust" target="_blank" class="btn btn-secondary mt-2" style="padding: 0.75rem 1.5rem; font-size: 0.95rem; width: 100%;">
+                        Практиковать
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>Rust Playground</h3>
+                    <p>Онлайн-редактор для экспериментов с Rust. Не требует установки.</p>
+                    <a href="https://play.rust-lang.org" target="_blank" class="btn btn-secondary mt-2" style="padding: 0.75rem 1.5rem; font-size: 0.95rem; width: 100%;">
+                        Попробовать
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СООБЩЕСТВО -->
+    <section id="community" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Сообщество <span>Rust</span></h2>
+                <p class="lead">Одно из самых дружелюбных сообществ в мире программирования</p>
+            </div>
+            
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Статистика</h3>
+                    <div style="margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Активные разработчики</span>
+                            <span style="color: var(--rust-primary); font-weight: 600;">200,000+</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Библиотек на crates.io</span>
+                            <span style="color: var(--rust-primary); font-weight: 600;">150,000+</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Самый любимый язык</span>
+                            <span style="color: var(--rust-primary); font-weight: 600;">7 лет</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Локальные сообщества</span>
+                            <span style="color: var(--rust-primary); font-weight: 600;">50+</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Каналы общения</h3>
+                    <ul style="color: var(--text-secondary); margin-top: 1rem; padding-left: 0;">
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fab fa-discord" style="color: var(--rust-primary);"></i>
+                            Discord - основной чат сообщества
+                        </li>
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fab fa-reddit" style="color: var(--rust-primary);"></i>
+                            r/rust - обсуждения на Reddit
+                        </li>
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fas fa-users" style="color: var(--rust-primary);"></i>
+                            Rust Users Forum
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fab fa-stack-overflow" style="color: var(--rust-primary);"></i>
+                            Stack Overflow
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>События</h3>
+                    <ul style="color: var(--text-secondary); margin-top: 1rem; padding-left: 0;">
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fas fa-star" style="color: var(--rust-primary);"></i>
+                            <strong>RustConf</strong> - ежегодная конференция
+                        </li>
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fas fa-star" style="color: var(--rust-primary);"></i>
+                            <strong>RustFest</strong> - европейская конференция
+                        </li>
+                        <li style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fas fa-user-friends" style="color: var(--rust-primary);"></i>
+                            <strong>Meetups</strong> - локальные встречи
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fas fa-laptop-code" style="color: var(--rust-primary);"></i>
+                            <strong>Hackathons</strong> - совместные проекты
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo" style="margin-bottom: 1.5rem;">
+                        <!-- ИКОНКА УДАЛЕНА -->
+                        <span class="logo-text">RUST</span>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Язык системного программирования, позволяющий каждому создавать надёжное и эффективное программное обеспечение.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://github.com/rust-lang" target="_blank" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                       
+    
+                
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Быстрые ссылки</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Главная</a></li>
+                        <li><a href="#essence"><i class="fas fa-chevron-right"></i> Суть языка</a></li>
+                        <li><a href="#history"><i class="fas fa-chevron-right"></i> История</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-right"></i> Особенности</a></li>
+                        <li><a href="#syntax"><i class="fas fa-chevron-right"></i> Синтаксис</a></li>
+                        <li><a href="#ecosystem"><i class="fas fa-chevron-right"></i> Экосистема</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Ресурсы</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.rust-lang.org" target="_blank"><i class="fas fa-external-link-alt"></i> Официальный сайт</a></li>
+                        <li><a href="https://doc.rust-lang.org" target="_blank"><i class="fas fa-external-link-alt"></i> Документация</a></li>
+                        <li><a href="https://crates.io" target="_blank"><i class="fas fa-external-link-alt"></i> Библиотеки</a></li>
+                        <li><a href="https://play.rust-lang.org" target="_blank"><i class="fas fa-external-link-alt"></i> Онлайн редактор</a></li>
+                        <li><a href="https://blog.rust-lang.org" target="_blank"><i class="fas fa-external-link-alt"></i> Блог</a></li>
+                        <li><a href="https://rust-analyzer.github.io" target="_blank"><i class="fas fa-external-link-alt"></i> IDE поддержка</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Инструменты</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://rust-lang.github.io/rustup/" target="_blank"><i class="fas fa-download"></i> Установщик</a></li>
+                        <li><a href="https://github.com/rust-lang/rustfmt" target="_blank"><i class="fas fa-code"></i> Форматирование</a></li>
+                        <li><a href="https://rust-lang.github.io/rust-clippy/" target="_blank"><i class="fas fa-search"></i> Анализатор</a></li>
+                        <li><a href="https://doc.rust-lang.org/cargo/" target="_blank"><i class="fas fa-cube"></i> Система сборки</a></li>
+                        <li><a href="https://docs.rs/" target="_blank"><i class="fas fa-book-open"></i> Поиск документации</a></li>
+                        <li><a href="https://forge.rust-lang.org/" target="_blank"><i class="fas fa-server"></i> Инфраструктура</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Rust  Все права защищены.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--text-muted);">
+                   
+                    Сайт разработан Корякиной Луизой
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ИНИЦИАЛИЗАЦИЯ
+        document.addEventListener('DOMContentLoaded', () => {
+            // УДАЛЕН КОД ДЛЯ ЛОАДЕРА
+
+            // 3D фон
+            VANTA.NET({
+                el: "#vanta-bg",
+                mouseControls: true,
+                touchControls: true,
+                gyroControls: false,
+                minHeight: 200.00,
+                minWidth: 200.00,
+                scale: 1.00,
+                scaleMobile: 1.00,
+                color: 0xFFD700, // Желтый цвет
+                backgroundColor: 0x1A1500,
+                points: 10.00,
+                maxDistance: 22.00,
+                spacing: 18.00
+            });
+
+            // Мобильное меню
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+                mobileMenuOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+
+            closeMobileMenu.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            mobileMenuOverlay.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    mobileMenuOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            });
+
+            // СИСТЕМА ВКЛАДОК ДЛЯ ЭКОСИСТЕМЫ
+            const ecosystemTabs = document.querySelectorAll('.ecosystem-tab');
+            const ecosystemContents = document.querySelectorAll('.ecosystem-content');
+
+            function showTab(tabId) {
+                // Скрываем все вкладки
+                ecosystemContents.forEach(content => {
+                    content.style.display = 'none';
+                    content.classList.remove('active');
+                });
+                
+                // Показываем выбранную вкладку
+                const activeContent = document.getElementById(tabId);
+                if (activeContent) {
+                    activeContent.style.display = 'block';
+                    setTimeout(() => {
+                        activeContent.classList.add('active');
+                    }, 10);
+                }
+                
+                // Обновляем активную кнопку
+                ecosystemTabs.forEach(tab => {
+                    tab.classList.remove('active');
+                    if (tab.getAttribute('data-tab') === tabId) {
+                        tab.classList.add('active');
+                    }
+                });
+            }
+
+            // Добавляем обработчики клика для вкладок
+            ecosystemTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    showTab(tabId);
+                });
+            });
+
+            // Показываем первую вкладку по умолчанию
+            showTab('tools');
+
+            // Активная навигация при скролле
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileNavLinks = document.querySelectorAll('.mobile-menu-link');
+            
+            function updateActiveNav() {
+                let current = '';
+                const scrollPosition = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                // Обновляем навигацию в хедере
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Обновляем мобильную навигацию
+                mobileNavLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', updateActiveNav);
+            updateActiveNav(); // Инициализация при загрузке
+
+            // Плавный скролл
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Анимация появления элементов - ИСПРАВЛЕНО (без reset)
+            ScrollReveal().reveal('.card, .timeline-item, .resource-card, .tool-card, .syntax-example', {
+                delay: 200,
+                distance: '40px',
+                origin: 'bottom',
+                interval: 100,
+                duration: 800,
+                easing: 'cubic-bezier(0.5, 0, 0, 1)',
+                reset: false, // Важно: установлено false
+                beforeReveal: function (domEl) {
+                    domEl.style.opacity = 1;
+                    domEl.style.visibility = 'visible';
+                }
+            });
+
+            // Инициализация анимаций для элементов hero
+            const heroElements = document.querySelectorAll('.animate-fade-in-up');
+            heroElements.forEach((el, index) => {
+                setTimeout(() => {
+                    el.style.animation = `fadeInUp 0.8s ease-out ${index * 0.2}s forwards`;
+                }, 100);
+            });
+
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                // Header effect
+                if (window.scrollY > 100) {
+                    document.getElementById('header').classList.add('scrolled');
+                } else {
+                    document.getElementById('header').classList.remove('scrolled');
+                }
+                
+                // Back to top
+                if (window.scrollY > 500) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+                
+                // Гарантируем, что элементы остаются видимыми
+                document.querySelectorAll('.card, .timeline-item, .resource-card, .tool-card, .syntax-example').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 100) {
+                        el.style.opacity = '1';
+                        el.style.visibility = 'visible';
+                    }
+                });
+            });
+
+            // Анимация статистики
+            const statNumbers = document.querySelectorAll('.stat-number');
+            const observerOptions = {
+                threshold: 0.5,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const statObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const stat = entry.target;
+                        const originalText = stat.textContent;
+                        let targetValue = 0;
+                        
+                        // Извлекаем числовое значение
+                        if (originalText.includes('%')) {
+                            targetValue = parseFloat(originalText);
+                        } else {
+                            targetValue = parseInt(originalText.replace(/[^0-9]/g, ''));
+                        }
+                        
+                        let current = 0;
+                        const increment = targetValue / 50;
+                        const duration = 1500;
+                        const steps = 50;
+                        const stepDuration = duration / steps;
+
+                        const update = () => {
+                            if (current < targetValue) {
+                                current += increment;
+                                if (originalText.includes('%')) {
+                                    stat.textContent = Math.floor(current * 10) / 10 + '%';
+                                } else {
+                                    stat.textContent = Math.floor(current).toLocaleString() + '+';
+                                }
+                                setTimeout(update, stepDuration);
+                            } else {
+                                stat.textContent = originalText;
+                            }
+                        };
+
+                        update();
+                        statObserver.unobserve(stat);
+                    }
+                });
+            }, observerOptions);
+
+            statNumbers.forEach(stat => statObserver.observe(stat));
+
+            // GSAP анимации
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Настроим анимации с помощью GSAP (более надежно)
+            gsap.utils.toArray('.card, .tool-card, .resource-card, .syntax-example, .timeline-item').forEach(el => {
+                ScrollTrigger.create({
+                    trigger: el,
+                    start: "top 85%",
+                    end: "bottom 20%",
+                    onEnter: () => {
+                        gsap.fromTo(el, 
+                            { y: 50, opacity: 0 },
+                            { y: 0, opacity: 1, duration: 0.8, ease: "power2.out" }
+                        );
+                    },
+                    onLeaveBack: () => {
+                        // Не скрываем при прокрутке вверх
+                        gsap.to(el, { opacity: 1, duration: 0.3 });
+                    }
+                });
+            });
+
+            // Анимация карточек при наведении
+            document.querySelectorAll('.card, .tool-card, .resource-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    gsap.to(card, {
+                        scale: 1.03,
+                        duration: 0.3,
+                        ease: "power2.out"
+                    });
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    gsap.to(card, {
+                        scale: 1,
+                        duration: 0.3,
+                        ease: "power2.out"
+                    });
+                });
+            });
+
+            // Анимация кнопок при наведении
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    gsap.to(btn, {
+                        scale: 1.05,
+                        duration: 0.2,
+                        ease: "power2.out"
+                    });
+                });
+                
+                btn.addEventListener('mouseleave', () => {
+                    gsap.to(btn, {
+                        scale: 1,
+                        duration: 0.2,
+                        ease: "power2.out"
+                    });
+                });
+            });
+
+            // Анимация заголовков
+            gsap.utils.toArray('h2').forEach(heading => {
+                ScrollTrigger.create({
+                    trigger: heading,
+                    start: "top 80%",
+                    end: "bottom 20%",
+                    once: true,
+                    onEnter: () => {
+                        gsap.fromTo(heading,
+                            { y: 50, opacity: 0 },
+                            { y: 0, opacity: 1, duration: 1, ease: "power2.out" }
+                        );
+                    }
+                });
+            });
+            
+            // Гарантируем, что все элементы остаются видимыми
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    document.querySelectorAll('.card, .tool-card, .resource-card, .syntax-example, .timeline-item').forEach(el => {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top < window.innerHeight) {
+                            el.style.opacity = '1';
+                        }
+                    });
+                }, 1000);
+            });
+        });
+
+        // Обновление года в футере
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearElements = document.querySelectorAll('.footer-bottom p');
+            yearElements.forEach(element => {
+                if (element.textContent.includes('2024')) {
+                    element.innerHTML = element.innerHTML.replace('2024', new Date().getFullYear());
+                }
+            });
+        });
+    </script>
+</body>
+</html>
